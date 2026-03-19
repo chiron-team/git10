@@ -218,6 +218,89 @@
     }
 
     /**
+     * Counter
+     * Manages state, DOM updates, and accessibility announcements for the
+     * Apple-styled counter widget.
+     */
+    function initCounter() {
+        const valueEl = document.getElementById('counter-value');
+        const decrementBtn = document.getElementById('counter-decrement');
+        const resetBtn = document.getElementById('counter-reset');
+        const incrementBtn = document.getElementById('counter-increment');
+
+        // Bail out gracefully when the counter section is not present
+        if (!valueEl || !decrementBtn || !resetBtn || !incrementBtn) return;
+
+        let count = 0;
+        const BUMP_CLASS = 'counter-value-bump';
+        const BUMP_DURATION = 150; // ms — must align with CSS transition-fast
+
+        /** Apply the correct colour class based on the current count. */
+        function applyColorClass() {
+            valueEl.classList.toggle('is-positive', count > 0);
+            valueEl.classList.toggle('is-negative', count < 0);
+        }
+
+        /**
+         * Render the current count and briefly scale the number up so the
+         * user gets clear visual confirmation that the value changed.
+         */
+        function render() {
+            valueEl.textContent = count;
+            applyColorClass();
+
+            // Trigger bump animation
+            valueEl.classList.remove(BUMP_CLASS);
+            // Force reflow so re-adding the class always restarts the transition
+            void valueEl.offsetWidth;
+            valueEl.classList.add(BUMP_CLASS);
+
+            clearTimeout(valueEl._bumpTimer);
+            valueEl._bumpTimer = setTimeout(() => {
+                valueEl.classList.remove(BUMP_CLASS);
+            }, BUMP_DURATION);
+        }
+
+        // Button handlers
+        decrementBtn.addEventListener('click', () => {
+            count -= 1;
+            render();
+        });
+
+        incrementBtn.addEventListener('click', () => {
+            count += 1;
+            render();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            count = 0;
+            render();
+        });
+
+        // Keyboard shortcut support (+ / - / r) when not inside a text field
+        document.addEventListener('keydown', e => {
+            if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+            if (e.key === '+' || e.key === '=') {
+                count += 1;
+                render();
+                incrementBtn.focus();
+            } else if (e.key === '-') {
+                count -= 1;
+                render();
+                decrementBtn.focus();
+            } else if (e.key === 'r' || e.key === 'R') {
+                count = 0;
+                render();
+                resetBtn.focus();
+            }
+        });
+
+        // Initialise display
+        render();
+    }
+
+    /**
      * Initialize all functions when DOM is ready
      */
     function init() {
@@ -227,7 +310,8 @@
         initActiveNav();
         initLazyLoading();
         initScrollAnimations();
-        
+        initCounter();
+
         console.log('Website initialized successfully!');
     }
 

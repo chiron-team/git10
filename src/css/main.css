@@ -178,6 +178,203 @@ body {
     color: var(--color-primary);
 }
 
+/* =========================================
+   Counter
+   ========================================= */
+
+/* Section layout */
+.counter-section {
+    background: linear-gradient(160deg, var(--color-background-alt) 0%, var(--color-background) 100%);
+}
+
+/* Card */
+.counter-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-2xl);
+    max-width: 480px;
+    margin: var(--spacing-2xl) auto 0;
+    padding: var(--spacing-2xl) var(--spacing-xl);
+    background: var(--counter-bg);
+    border: 1px solid var(--counter-border);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--counter-card-shadow);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Display */
+.counter-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    width: 100%;
+    padding: var(--spacing-xl) var(--spacing-2xl);
+    background: var(--counter-display-bg);
+    border-radius: var(--counter-display-radius);
+    border: 1px solid var(--counter-border);
+    transition: background var(--transition-base);
+}
+
+.counter-value {
+    font-size: 5rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--counter-value-zero);
+    transition: color var(--transition-base), transform var(--transition-fast);
+    font-variant-numeric: tabular-nums;
+}
+
+.counter-value.is-positive {
+    color: var(--counter-value-positive);
+}
+
+.counter-value.is-negative {
+    color: var(--counter-value-negative);
+}
+
+.counter-value.counter-value-bump {
+    transform: scale(1.12);
+}
+
+.counter-label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--counter-display-label-color);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Controls row */
+.counter-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Shared button base */
+.counter-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    min-width: 88px;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--counter-btn-radius);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-weight: var(--font-weight-semibold);
+    box-shadow: var(--counter-btn-shadow);
+    transition: background-color var(--transition-fast), transform var(--transition-fast),
+        box-shadow var(--transition-fast), opacity var(--transition-fast);
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.counter-btn-icon {
+    font-size: var(--font-size-2xl);
+    line-height: 1;
+    font-weight: var(--font-weight-bold);
+}
+
+.counter-btn-label {
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.85;
+}
+
+/* Hover & focus */
+.counter-btn:hover {
+    box-shadow: var(--counter-btn-shadow-hover);
+    transform: translateY(-3px) scale(1.04);
+}
+
+.counter-btn:active {
+    transform: translateY(0) scale(0.96);
+    box-shadow: var(--counter-btn-shadow);
+}
+
+.counter-btn:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* Decrement */
+.counter-btn-decrement {
+    background-color: var(--counter-btn-decrement-bg);
+}
+
+.counter-btn-decrement:hover {
+    background-color: var(--counter-btn-decrement-bg-hover);
+}
+
+/* Reset */
+.counter-btn-reset {
+    background-color: var(--counter-btn-reset-bg);
+}
+
+.counter-btn-reset:hover {
+    background-color: var(--counter-btn-reset-bg-hover);
+}
+
+/* Increment */
+.counter-btn-increment {
+    background-color: var(--counter-btn-increment-bg);
+}
+
+.counter-btn-increment:hover {
+    background-color: var(--counter-btn-increment-bg-hover);
+}
+
+/* Responsive — tablet */
+@media (width <= 600px) {
+    .counter-card {
+        padding: var(--spacing-xl) var(--spacing-md);
+        gap: var(--spacing-xl);
+    }
+
+    .counter-value {
+        font-size: 4rem;
+    }
+
+    .counter-display {
+        padding: var(--spacing-lg) var(--spacing-xl);
+    }
+}
+
+/* Responsive — mobile */
+@media (width <= 420px) {
+    .counter-value {
+        font-size: 3rem;
+    }
+
+    .counter-controls {
+        gap: var(--spacing-sm);
+    }
+
+    .counter-btn {
+        min-width: 76px;
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    .counter-btn-icon {
+        font-size: var(--font-size-xl);
+    }
+}
+
+/* =========================================
+   Sections
+   ========================================= */
+
 /* Sections */
 .section {
     padding: var(--spacing-4xl) 0;
@@ -335,7 +532,7 @@ body {
 }
 
 /* Responsive Design */
-@media (max-width: 768px) {
+@media (width <= 768px) {
     .nav-menu {
         display: none;
         position: absolute;
@@ -373,7 +570,7 @@ body {
     }
 }
 
-@media (max-width: 480px) {
+@media (width <= 480px) {
     .hero {
         padding: var(--spacing-3xl) 0;
     }
