@@ -41,6 +41,7 @@ A modern, production-ready HTML website project with best practices and clean ar
 ### Running Locally
 
 #### Option 1: Simple HTTP Server (Python)
+
 ```bash
 # Python 3
 python -m http.server 8000
@@ -50,6 +51,7 @@ python -m SimpleHTTPServer 8000
 ```
 
 #### Option 2: Using Node.js
+
 ```bash
 # Install dependencies (includes live-server)
 npm install
@@ -59,6 +61,7 @@ npm start
 ```
 
 #### Option 3: Using VS Code
+
 Install the "Live Server" extension and click "Go Live" in the status bar.
 
 Then open your browser to `http://localhost:8000` (or the port shown in your terminal).
@@ -75,6 +78,7 @@ Then open your browser to `http://localhost:8000` (or the port shown in your ter
 ### Code Style
 
 This project uses:
+
 - **HTMLHint** for HTML linting
 - **Stylelint** for CSS linting
 - **Prettier** for code formatting

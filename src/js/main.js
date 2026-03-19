@@ -3,7 +3,7 @@
  * Handles interactive functionality for the website
  */
 
-(function() {
+(function () {
     'use strict';
 
     // DOM Elements
@@ -18,7 +18,7 @@
     function initMobileMenu() {
         if (!mobileMenuToggle || !navMenu) return;
 
-        mobileMenuToggle.addEventListener('click', function() {
+        mobileMenuToggle.addEventListener('click', function () {
             const isExpanded = this.getAttribute('aria-expanded') === 'true';
             this.setAttribute('aria-expanded', !isExpanded);
             navMenu.classList.toggle('active');
@@ -26,14 +26,14 @@
 
         // Close menu when clicking on a nav link
         navLinks.forEach(link => {
-            link.addEventListener('click', function() {
+            link.addEventListener('click', function () {
                 navMenu.classList.remove('active');
                 mobileMenuToggle.setAttribute('aria-expanded', 'false');
             });
         });
 
         // Close menu when clicking outside
-        document.addEventListener('click', function(event) {
+        document.addEventListener('click', function (event) {
             if (!event.target.closest('.nav-container')) {
                 navMenu.classList.remove('active');
                 mobileMenuToggle.setAttribute('aria-expanded', 'false');
@@ -46,9 +46,9 @@
      */
     function initSmoothScroll() {
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
+            anchor.addEventListener('click', function (e) {
                 const href = this.getAttribute('href');
-                
+
                 // Skip if it's just '#'
                 if (href === '#') {
                     e.preventDefault();
@@ -56,7 +56,7 @@
                 }
 
                 const target = document.querySelector(href);
-                
+
                 if (target) {
                     e.preventDefault();
                     const headerOffset = 80;
@@ -65,7 +65,7 @@
 
                     window.scrollTo({
                         top: offsetPosition,
-                        behavior: 'smooth'
+                        behavior: 'smooth',
                     });
                 }
             });
@@ -78,9 +78,9 @@
     function initContactForm() {
         if (!contactForm) return;
 
-        contactForm.addEventListener('submit', function(e) {
+        contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
-            
+
             // Get form data
             const formData = new FormData(this);
             const data = {};
@@ -103,10 +103,10 @@
 
             // In a real application, you would send this data to a server
             console.log('Form submitted:', data);
-            
+
             // Show success message
             alert('Thank you for your message! We will get back to you soon.');
-            
+
             // Reset form
             this.reset();
         });
@@ -114,7 +114,7 @@
         // Real-time validation
         const inputs = contactForm.querySelectorAll('input, textarea');
         inputs.forEach(input => {
-            input.addEventListener('blur', function() {
+            input.addEventListener('blur', function () {
                 validateField(this);
             });
         });
@@ -125,7 +125,7 @@
      */
     function validateField(field) {
         const value = field.value.trim();
-        
+
         if (field.hasAttribute('required') && !value) {
             field.style.borderColor = 'var(--color-error)';
             return false;
@@ -148,7 +148,7 @@
      */
     function initActiveNav() {
         const sections = document.querySelectorAll('section[id]');
-        
+
         function updateActiveLink() {
             const scrollPosition = window.scrollY + 100;
 
@@ -156,7 +156,7 @@
                 const sectionTop = section.offsetTop;
                 const sectionHeight = section.offsetHeight;
                 const sectionId = section.getAttribute('id');
-                
+
                 if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
                     navLinks.forEach(link => {
                         link.classList.remove('active');
@@ -197,19 +197,55 @@
     }
 
     /**
+     * Counter Widget
+     */
+    function initCounter() {
+        const counterDisplay = document.getElementById('counter-value');
+        const btnIncrement = document.getElementById('btn-increment');
+        const btnDecrement = document.getElementById('btn-decrement');
+
+        if (!counterDisplay || !btnIncrement || !btnDecrement) return;
+
+        let count = 0;
+
+        function updateDisplay() {
+            counterDisplay.textContent = count;
+            counterDisplay.classList.remove('counter-positive', 'counter-negative');
+            if (count > 0) {
+                counterDisplay.classList.add('counter-positive');
+            } else if (count < 0) {
+                counterDisplay.classList.add('counter-negative');
+            }
+        }
+
+        btnIncrement.addEventListener('click', function () {
+            count += 1;
+            updateDisplay();
+        });
+
+        btnDecrement.addEventListener('click', function () {
+            count -= 1;
+            updateDisplay();
+        });
+    }
+
+    /**
      * Add animation on scroll
      */
     function initScrollAnimations() {
         if ('IntersectionObserver' in window) {
-            const animateObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('animate-in');
-                    }
-                });
-            }, {
-                threshold: 0.1
-            });
+            const animateObserver = new IntersectionObserver(
+                entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('animate-in');
+                        }
+                    });
+                },
+                {
+                    threshold: 0.1,
+                }
+            );
 
             document.querySelectorAll('.feature-card, .section-title').forEach(el => {
                 animateObserver.observe(el);
@@ -227,7 +263,8 @@
         initActiveNav();
         initLazyLoading();
         initScrollAnimations();
-        
+        initCounter();
+
         console.log('Website initialized successfully!');
     }
 
@@ -240,9 +277,9 @@
 
     // Handle window resize
     let resizeTimer;
-    window.addEventListener('resize', function() {
+    window.addEventListener('resize', function () {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function() {
+        resizeTimer = setTimeout(function () {
             // Close mobile menu on resize to desktop
             if (window.innerWidth > 768) {
                 navMenu.classList.remove('active');
@@ -250,5 +287,4 @@
             }
         }, 250);
     });
-
 })();
