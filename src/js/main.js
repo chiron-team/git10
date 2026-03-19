@@ -197,6 +197,35 @@
     }
 
     /**
+     * Counter Widget
+     * Increments or decrements the displayed value when the +/- buttons are clicked.
+     */
+    function initCounter() {
+        const decrementBtn = document.getElementById('counter-decrement');
+        const incrementBtn = document.getElementById('counter-increment');
+        const display = document.getElementById('counter-display');
+
+        if (!decrementBtn || !incrementBtn || !display) return;
+
+        let count = 0;
+
+        function updateDisplay() {
+            display.textContent = count;
+            display.classList.toggle('counter-display--negative', count < 0);
+        }
+
+        incrementBtn.addEventListener('click', function () {
+            count += 1;
+            updateDisplay();
+        });
+
+        decrementBtn.addEventListener('click', function () {
+            count -= 1;
+            updateDisplay();
+        });
+    }
+
+    /**
      * Add animation on scroll
      */
     function initScrollAnimations() {
@@ -227,6 +256,7 @@
         initActiveNav();
         initLazyLoading();
         initScrollAnimations();
+        initCounter();
         
         console.log('Website initialized successfully!');
     }

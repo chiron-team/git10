@@ -242,6 +242,65 @@ body {
     line-height: var(--line-height-relaxed);
 }
 
+/* Counter Widget */
+.counter-widget {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-2xl);
+}
+
+.counter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--color-primary);
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast),
+        transform var(--transition-fast), box-shadow var(--transition-fast);
+    line-height: 1;
+    user-select: none;
+}
+
+.counter-btn:hover {
+    background-color: var(--color-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.counter-btn:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+.counter-btn:focus-visible {
+    outline: 3px solid var(--color-primary-light);
+    outline-offset: 3px;
+}
+
+.counter-display {
+    min-width: 6rem;
+    text-align: center;
+    font-size: var(--font-size-5xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    line-height: var(--line-height-tight);
+    transition: color var(--transition-fast);
+}
+
+.counter-display.counter-display--negative {
+    color: var(--color-error);
+}
+
 /* Contact Form */
 .contact-form {
     max-width: 600px;
